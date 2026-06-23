@@ -1,0 +1,195 @@
+/* CSS ცვლადები ფერების მარტივი მართვისთვის */
+:root {
+  --primary-color: #0d1b2a;
+  --secondary-color: #1b263b;
+  --accent-color: #e0a96d;
+  --text-color: #ffffff;
+  --card-bg: #415a77;
+  --light-bg: #778da9;
+}
+
+/*საერთო სტილები*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ჰედერი (Header) */
+header {
+  background: linear-gradient(135deg, #0d1b2a, #1b263b);
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--accent-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-color);
+}
+
+header p {
+  color: var(--accent-color);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* მთავარი კონტეინერი */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  border-left: 5px solid var(--accent-color);
+  padding-left: 15px;
+  text-transform: uppercase;
+}
+
+/* მატჩების Grid სტრუქტურა */
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* მატჩის ბარათი */
+.match-card {
+  background-color: var(--secondary-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ბარათზე მაუსის მიტანის ეფექტი */
+.match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(224, 169, 109, 0.2);
+}
+
+/* მატჩის ზედა ზოლი (ჯგუფი და სტადიონი) */
+.match-header {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.group-tag {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* ანგარიშის ძირითადი ბლოკი */
+.match-body {
+  padding: 25px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.team {
+  flex: 1;
+}
+
+.team-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.score-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.score {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--accent-color);
+  letter-spacing: 5px;
+}
+
+.vs {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* მატჩის მიმოხილვის/ტექსტის ბლოკი */
+.match-review {
+  padding: 0 20px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.match-review h4 {
+  color: var(--accent-color);
+  margin: 15px 0 8px 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.match-review p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  text-align: justify;
+}
+
+/* ფუტერი (Footer) */
+footer {
+  background-color: #060d17;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+/* მობილური მოწყობილობების ადაპტაცია (Responsive) */
+@media (max-width: 480px) {
+  .score {
+    font-size: 2.2rem;
+  }
+  .team-name {
+    font-size: 1rem;
+  }
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+}
